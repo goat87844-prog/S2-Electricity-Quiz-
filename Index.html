@@ -1,0 +1,1359 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S2 Integrated Science - Unit 8: Making Use of Electricity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1120;
+            color: #e2e8f0;
+            user-select: none;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* High-contrast lab grid background */
+        .lab-grid {
+            background-size: 30px 30px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+        }
+        /* Custom option button styling */
+        .option-btn {
+            transition: all 0.15s ease;
+        }
+        .option-btn:hover, .option-btn.selected {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+            border-color: #38bdf8;
+        }
+        .option-btn.correct {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.4);
+        }
+        .option-btn.wrong {
+            background-color: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.4);
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lab-grid">
+
+    <!-- Top HUD: Title & Live Score -->
+    <header class="bg-slate-900/90 border-b border-slate-700/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-sky-400 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">S2 Unit 8: <span class="text-sky-400">Making Use of Electricity</span></h1>
+                    <p class="text-[11px] sm:text-xs text-slate-400 font-mono-tech">ARISTO SCIENCE 2A • UNIT 8: MAKING USE OF ELECTRICITY</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div class="flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
+                    <span class="text-xs text-slate-400 font-semibold uppercase">Score</span>
+                    <span id="hud-score" class="font-mono-tech font-bold text-amber-400 text-base sm:text-lg">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 flex flex-col gap-5">
+
+        <!-- START SCREEN -->
+        <section id="start-screen" class="my-auto flex flex-col items-center text-center bg-slate-900/80 border border-slate-700/80 rounded-2xl p-6 sm:p-10 shadow-2xl max-w-3xl mx-auto">
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-mono-tech mb-4">ARISTO SCIENCE FOR THE NEW CENTURY 2A • UNIT 8</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Making Use of Electricity</h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mb-6 leading-relaxed">
+                Aligned with <strong>Aristo Science 2A (Unit 8)</strong>! Test your knowledge across <strong>20 exam-style questions</strong> with relevant study-aid diagrams, hints, real-time misconception checks, and Hong Kong mains electricity safety (220 V).
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-8 text-left">
+                <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-4">
+                    <div class="text-sky-400 font-mono-tech text-xs font-bold mb-1">8.1–8.3 (7 questions)</div>
+                    <div class="font-bold text-white text-sm mb-1">Simple Circuits, Diagrams &amp; Electric Current</div>
+                    <p class="text-xs text-slate-400">Closed circuits, standard symbols, ammeters, and electron flow.</p>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-4">
+                    <div class="text-amber-400 font-mono-tech text-xs font-bold mb-1">8.4–8.6 (7 questions)</div>
+                    <div class="font-bold text-white text-sm mb-1">Voltage, Resistance &amp; Series and Parallel Circuits</div>
+                    <p class="text-xs text-slate-400">Voltmeters, resistors, rheostats, and series vs parallel rules.</p>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-4">
+                    <div class="text-rose-400 font-mono-tech text-xs font-bold mb-1">8.7–8.8 (6 questions)</div>
+                    <div class="font-bold text-white text-sm mb-1">Household Electricity &amp; Electrical Safety</div>
+                    <p class="text-xs text-slate-400">220 V mains, 3-pin plugs, fuses, earth wires, and short circuits.</p>
+                </div>
+            </div>
+
+            <button id="btn-start" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-base shadow-lg shadow-sky-500/30 transition transform hover:-translate-y-0.5 active:translate-y-0">
+                Enter Lab &amp; Start Quiz (Space)
+            </button>
+            <p class="mt-4 text-xs text-slate-400 font-mono-tech">
+                Controls: Use <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-600 rounded">↑</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-600 rounded">↓</kbd> Arrow Keys to select • <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-600 rounded">H</kbd> for Hint • <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-600 rounded">Space</kbd> / Click to confirm.
+            </p>
+        </section>
+
+        <!-- ACTIVE QUIZ SCREEN -->
+        <section id="quiz-screen" class="hidden flex-col gap-5">
+            <!-- Unit Range Indicator & Progress Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                    <span id="section-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono-tech font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">8.1–8.3 (7 questions)</span>
+                    <span id="section-title" class="text-sm font-semibold text-slate-200">8.1 Simple circuits</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="question-counter" class="text-xs font-mono-tech text-slate-400">Q 1 / 20</span>
+                    <div class="w-32 sm:w-44 h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 5%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-column Responsive Lab Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                
+                <!-- Left Column: Relevant Visual Study Aid Canvas -->
+                <div class="lg:col-span-5 flex flex-col bg-slate-900/90 border border-slate-700/80 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="px-4 py-2.5 bg-slate-800/80 border-b border-slate-700 flex items-center justify-between">
+                        <span id="visual-panel-title" class="text-xs font-mono-tech font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Visual Study Aid
+                        </span>
+                        <span id="canvas-caption" class="text-[11px] font-mono-tech text-slate-400">Diagram View</span>
+                    </div>
+                    <div class="relative w-full h-64 sm:h-72 lg:h-full min-h-[260px] bg-slate-950/90">
+                        <canvas id="circuit-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right Column: Question HUD & Options -->
+                <div class="lg:col-span-7 flex flex-col gap-4">
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-4">
+                        <h3 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug">
+                            Loading question...
+                        </h3>
+
+                        <div id="options-container" class="flex flex-col gap-3">
+                            <!-- Option buttons generated dynamically -->
+                        </div>
+
+                        <!-- Hint Box -->
+                        <div id="hint-box" class="hidden rounded-xl p-3.5 bg-amber-500/10 border border-amber-400/40 text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
+                            <span class="text-base leading-none mt-0.5">💡</span>
+                            <div>
+                                <span class="font-bold text-amber-300">Hint:</span>
+                                <span id="hint-text" class="ml-1"></span>
+                            </div>
+                        </div>
+
+                        <!-- Action Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                            <button id="btn-hint" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-semibold text-xs sm:text-sm transition">
+                                💡 Show Hint (H)
+                            </button>
+                            <span class="text-[11px] sm:text-xs text-slate-400 font-mono-tech hidden md:inline">
+                                Keys: <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded">↑/↓</kbd> Select • <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded">Space</kbd> Submit / Next
+                            </span>
+                            <button id="btn-submit" class="ml-auto px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:bg-slate-700 disabled:text-slate-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-sky-500/20">
+                                Check Answer
+                            </button>
+                            <button id="btn-next" class="hidden ml-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+                                Next Question →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Scientific Feedback Panel -->
+                    <div id="feedback-panel" class="hidden rounded-2xl p-5 border shadow-xl transition-all duration-300">
+                        <div class="flex items-start gap-3">
+                            <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-lg">
+                                ✓
+                            </div>
+                            <div class="w-full">
+                                <h4 id="feedback-title" class="font-bold text-base mb-1">Correct!</h4>
+                                <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-200"></p>
+                                <div id="wrong-choice-box" class="hidden mt-3 p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-xs sm:text-sm text-rose-100">
+                                    <span class="font-bold text-rose-300">Why your choice was wrong:</span>
+                                    <span id="wrong-choice-text" class="ml-1"></span>
+                                </div>
+                                <div id="misconception-tag" class="hidden mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-mono-tech">
+                                    ⚠ KEY MISCONCEPTION ALERT: Current is NOT consumed by light bulbs!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- END / RESULT SCREEN -->
+        <section id="end-screen" class="hidden my-auto flex-col items-center text-center bg-slate-900/90 border border-slate-700 rounded-2xl p-8 max-w-2xl mx-auto shadow-2xl">
+            <div id="end-badge" class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 flex items-center justify-center text-3xl mb-4">
+                🏆
+            </div>
+            <h2 id="end-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Lab Mission Complete!</h2>
+            <p id="end-subtitle" class="text-slate-300 text-sm sm:text-base mb-6">Awesome work reviewing every Unit 8 exam topic!</p>
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-md mb-8">
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+                    <div class="text-xs text-slate-400 uppercase font-semibold">Final Score</div>
+                    <div id="end-score" class="text-2xl font-mono-tech font-bold text-amber-400 mt-1">0</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+                    <div class="text-xs text-slate-400 uppercase font-semibold">Correct</div>
+                    <div id="end-correct" class="text-2xl font-mono-tech font-bold text-emerald-400 mt-1">0 / 20</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+                    <div class="text-xs text-slate-400 uppercase font-semibold">Accuracy</div>
+                    <div id="end-accuracy" class="text-2xl font-mono-tech font-bold text-sky-400 mt-1">0%</div>
+                </div>
+            </div>
+            <button id="btn-restart" class="px-8 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-base shadow-lg shadow-sky-500/30 transition">
+                Restart Lab Quiz (Space)
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * S2 Unit 8: Making Use of Electricity (Aristo Science 2A)
+         * 20 Questions total:
+         *  - 8.1–8.3 (7 questions): 8.1 (2), 8.2 (2), 8.3 (3)
+         *  - 8.4–8.6 (7 questions): 8.4 (2), 8.5 (2), 8.6 (3)
+         *  - 8.7–8.8 (6 questions): 8.7 (2), 8.8 (4)
+         */
+        const QUESTIONS = [
+            // --- 8.1 Simple circuits (2 questions) ---
+            {
+                sectionTitle: "8.1 Simple circuits",
+                canvasType: "conductor_gap",
+                canvasCaption: "8.1 Testing Materials",
+                isMisconception: false,
+                question: "[8.1] Which of the following materials should be placed across the test gap to form a closed circuit and make the light bulb glow brightly?",
+                hint: "Think about which material is a metal that allows electric current to flow easily.",
+                options: ["Rubber band", "Glass rod", "Copper wire", "Plastic ruler"],
+                optionReasons: [
+                    "Rubber is an electrical insulator, so it blocks electric current and keeps the circuit open.",
+                    "Glass is an electrical insulator and does not allow free electrons to flow through it.",
+                    "Correct! Copper is a metal and a good electrical conductor, forming a closed path for current.",
+                    "Plastic is an electrical insulator, so the bulb will not light up."
+                ],
+                correct: 2,
+                explanation: "Copper is a metal and a good electrical conductor because it allows electric current to flow through it easily. Rubber, glass, and plastic are electrical insulators (Unit 8.1)."
+            },
+            {
+                sectionTitle: "8.1 Simple circuits",
+                canvasType: "switch_open_closed",
+                canvasCaption: "8.1 Closed vs Open Circuit",
+                isMisconception: false,
+                question: "[8.1] How do you open or close a simple electric circuit to control the flow of electricity?",
+                hint: "Check Unit Summary 8.1: which component is specifically used to make or break the circuit loop?",
+                options: [
+                    "Use a switch (opening creates a gap; closing completes the loop).",
+                    "Add more plastic insulation around the battery.",
+                    "Reverse the ammeter so it reads negative amperes.",
+                    "Replace the dry cell with a glass rod."
+                ],
+                optionReasons: [
+                    "Correct! A switch is used to open (break) or close (complete) a circuit.",
+                    "Plastic insulation does not control opening or closing the circuit path.",
+                    "Reversing an ammeter does not open or close a circuit.",
+                    "A glass rod is an insulator and would permanently block current rather than acting as a controllable switch."
+                ],
+                correct: 0,
+                explanation: "Unit Summary 8.1: A switch is used to open or close a circuit. Closing a switch forms a closed loop so current can flow; opening a switch creates a gap so current stops."
+            },
+
+            // --- 8.2 Circuit diagrams (2 questions) ---
+            {
+                sectionTitle: "8.2 Circuit diagrams",
+                canvasType: "rheostat",
+                canvasCaption: "8.2 Circuit Symbols",
+                isMisconception: false,
+                question: "[8.2] What is the standard circuit symbol of a rectangle with a diagonal arrow drawn through it?",
+                hint: "The arrow shows that this component's resistance can be changed or adjusted.",
+                options: ["Electric cell", "Fixed resistor", "Rheostat (variable resistor)", "Switch (open)"],
+                optionReasons: [
+                    "An electric cell is drawn as one long thin line and one short thick line.",
+                    "A fixed resistor is drawn as a plain rectangle without an arrow.",
+                    "Correct! A rectangle with a diagonal arrow through it represents a rheostat.",
+                    "An open switch is drawn as two small circles with a raised line between them."
+                ],
+                correct: 2,
+                explanation: "Unit Summary 8.2: A rectangle with a diagonal arrow through it is the circuit symbol for a rheostat (a resistor whose resistance can be changed)."
+            },
+            {
+                sectionTitle: "8.2 Circuit diagrams",
+                canvasType: "drawing_wires",
+                canvasCaption: "8.2 Drawing Circuits",
+                isMisconception: false,
+                question: "[8.2] When drawing a neat circuit diagram, how should connecting wires be drawn?",
+                hint: "Think about using a ruler when you draw a circuit diagram in your Science workbook.",
+                options: [
+                    "As wavy, curved lines.",
+                    "As straight horizontal and vertical lines with right-angled corners.",
+                    "As dotted lines only.",
+                    "With arrows pointing everywhere."
+                ],
+                optionReasons: [
+                    "Wavy or curved lines make circuit diagrams messy and hard to follow.",
+                    "Correct! Connecting wires are always drawn with a ruler as straight lines meeting at right angles.",
+                    "Dotted lines are not used for standard connecting wires in a closed circuit diagram.",
+                    "You only add occasional small arrows if asked to show current direction, not everywhere."
+                ],
+                correct: 1,
+                explanation: "In a standard circuit diagram, connecting wires are drawn as straight lines with right-angled corners and no gaps at the junctions (Unit 8.2)."
+            },
+
+            // --- 8.3 Electric current (3 questions) ---
+            {
+                sectionTitle: "8.3 Electric current",
+                canvasType: "series_misconception",
+                canvasCaption: "8.3 Ammeter A1 & A2 in Series",
+                isMisconception: true,
+                question: "[8.3] In this series circuit, ammeter A1 reads 0.4 A before the light bulb. What will ammeter A2 read after the light bulb?",
+                hint: "Remember: light bulbs use up electrical ENERGY, not the electric current (electrons)!",
+                options: [
+                    "Less than 0.4 A, because the light bulb uses up some of the electric current.",
+                    "0 A, because all the current is converted into light and heat energy.",
+                    "Exactly 0.4 A, because electric current is NOT used up by the light bulb.",
+                    "More than 0.4 A, because the bulb pushes the electrons faster."
+                ],
+                optionReasons: [
+                    "Common misconception! Current is not used up by a light bulb; the bulb only transfers electrical energy into light and heat.",
+                    "If current became 0 A after the bulb, electrons would stop flowing everywhere in the series loop.",
+                    "Correct! In a series circuit, the electric current is the exact same everywhere (0.4 A).",
+                    "A light bulb is a load with resistance; it cannot create extra current or speed up electrons."
+                ],
+                correct: 2,
+                explanation: "Electric current is a flow of free electrons—it is NOT used up or consumed by light bulbs! In a series circuit there is only one path, so the ammeter reading is 0.4 A everywhere. Electrical energy is transferred to light and thermal energy, not the current (Unit 8.3)."
+            },
+            {
+                sectionTitle: "8.3 Electric current",
+                canvasType: "symbol_ammeter_voltmeter",
+                canvasCaption: "8.3 Measuring Current",
+                isMisconception: false,
+                question: "[8.3] Which instrument is used to measure electric current, and what is its unit?",
+                hint: "Both the instrument name and the unit start with the letter 'A'.",
+                options: [
+                    "Voltmeter; volt (V)",
+                    "Ammeter; ampere (A)",
+                    "Rheostat; ohm (Ω)",
+                    "Thermometer; degree Celsius (°C)"
+                ],
+                optionReasons: [
+                    "A voltmeter measures voltage in volts (V), not electric current.",
+                    "Correct! An ammeter measures electric current in amperes (A).",
+                    "A rheostat is a variable resistor used to control current, not measure it.",
+                    "A thermometer measures temperature, not electric current."
+                ],
+                correct: 1,
+                explanation: "An ammeter measures the size of an electric current in amperes (A) and must be connected in series in the circuit (Unit 8.3)."
+            },
+            {
+                sectionTitle: "8.3 Electric current",
+                canvasType: "electron_flow",
+                canvasCaption: "8.3 Conventional Current vs Electron Flow",
+                isMisconception: false,
+                question: "[8.3] What is the direction of flow of free electrons inside a metal wire connected to a dry cell?",
+                hint: "Free electrons have a negative charge. Which terminal of a dry cell pushes away negative charges?",
+                options: [
+                    "From the positive terminal to the negative terminal.",
+                    "From the negative terminal to the positive terminal.",
+                    "Back and forth randomly without moving along the wire.",
+                    "Electrons do not move in a metal wire."
+                ],
+                optionReasons: [
+                    "That is the direction of conventional current, not the actual flow of free electrons.",
+                    "Correct! Negatively charged electrons are repelled by the negative terminal and attracted to the positive terminal.",
+                    "When no cell is connected they move randomly, but a dry cell pushes them steadily in one direction.",
+                    "Free electrons do move along a metal wire when a closed circuit is connected to a cell."
+                ],
+                correct: 1,
+                explanation: "Free electrons are negatively charged, so they are repelled by the negative terminal and attracted to the positive terminal of the dry cell (Unit 8.3)."
+            },
+
+            // --- 8.4 Voltage (2 questions) ---
+            {
+                sectionTitle: "8.4 Voltage",
+                canvasType: "voltage_energy",
+                canvasCaption: "8.4 Definition of Voltage",
+                isMisconception: false,
+                question: "[8.4] What does the voltage of an electric cell measure?",
+                hint: "Think about what the electric cell supplies to the free electrons so they can flow around the circuit.",
+                options: [
+                    "The number of free electrons inside the cell.",
+                    "The amount of energy supplied to the free electrons by the cell.",
+                    "The opposition to the flow of electric current.",
+                    "The total length of the connecting wires."
+                ],
+                optionReasons: [
+                    "Voltage does not count how many electrons exist; it measures the energy supplied to them.",
+                    "Correct! Voltage is a measure of the amount of energy supplied to the free electrons by the electric cell.",
+                    "Opposition to the flow of electric current is the definition of resistance, not voltage.",
+                    "Wire length affects resistance, not the voltage of an electric cell."
+                ],
+                correct: 1,
+                explanation: "Voltage measures the amount of energy supplied to the free electrons by the electric cell. It is measured in volts (V) using a voltmeter (Unit 8.4)."
+            },
+            {
+                sectionTitle: "8.4 Voltage",
+                canvasType: "symbol_ammeter_voltmeter",
+                canvasCaption: "8.4 Unit of Voltage",
+                isMisconception: false,
+                question: "[8.4] Voltage is measured in what unit?",
+                hint: "The unit is named after Alessandro Volta and its symbol is 'V'.",
+                options: ["Amperes (A)", "Volts (V)", "Ohms (Ω)", "Degrees Celsius (°C)"],
+                optionReasons: [
+                    "Amperes (A) is the unit for electric current, not voltage.",
+                    "Correct! Voltage is measured in volts (V) using a voltmeter.",
+                    "Ohms (Ω) is the unit for electrical resistance, not voltage.",
+                    "Degrees Celsius (°C) is the unit for temperature, not voltage."
+                ],
+                correct: 1,
+                explanation: "Unit Summary 8.4: Voltage is measured in volts (V) using a voltmeter."
+            },
+
+            // --- 8.5 Resistance (2 questions) ---
+            {
+                sectionTitle: "8.5 Resistance",
+                canvasType: "resistance_current",
+                canvasCaption: "8.5 Resistance vs Current",
+                isMisconception: false,
+                question: "[8.5] When resistance increases, what happens to the electric current in a circuit (with the same voltage)?",
+                hint: "Higher resistance means more opposition to the flow of electrons.",
+                options: [
+                    "The electric current decreases.",
+                    "The electric current increases.",
+                    "The electric current stays the same.",
+                    "The voltage drops to 0 V immediately."
+                ],
+                optionReasons: [
+                    "Correct! Higher resistance opposes the flow of current more strongly, so the current decreases.",
+                    "Current only increases when resistance decreases (or voltage increases).",
+                    "Changing resistance directly changes how easily current can flow.",
+                    "The battery voltage stays the same even when you increase resistance."
+                ],
+                correct: 0,
+                explanation: "Unit Summary 8.5: Resistance measures the opposition of a material to the flow of electric current. When resistance increases, the electric current in a circuit decreases."
+            },
+            {
+                sectionTitle: "8.5 Resistance",
+                canvasType: "sliding_rheostat",
+                canvasCaption: "8.5 Sliding Rheostat Control",
+                isMisconception: false,
+                question: "[8.5] If you move the sliding contact of a rheostat to INCREASE the length of wire in the circuit, what happens to the current and the bulb?",
+                hint: "Longer wire in the circuit = more resistance = harder for current to flow.",
+                options: [
+                    "Current increases; the bulb glows brighter.",
+                    "Current decreases; the bulb glows dimmer.",
+                    "Current stays the same; the bulb glows with the same brightness.",
+                    "Current drops to zero immediately regardless of setting."
+                ],
+                optionReasons: [
+                    "Current only increases if you decrease the length of resistance wire in the circuit.",
+                    "Correct! Increasing the wire length increases resistance, which lowers the current and dims the bulb.",
+                    "Changing the rheostat setting changes the total resistance, so current will not stay the same.",
+                    "The rheostat reduces current smoothly; it does not act as an open switch that cuts current to zero."
+                ],
+                correct: 1,
+                explanation: "Increasing the length of resistance wire in a sliding rheostat increases the total resistance in the circuit. This reduces the electric current and makes the light bulb dimmer (Unit 8.5)."
+            },
+
+            // --- 8.6 Series & parallel (3 questions) ---
+            {
+                sectionTitle: "8.6 Series & parallel",
+                canvasType: "series_vs_parallel",
+                canvasCaption: "8.6 Series vs Parallel Difference",
+                isMisconception: false,
+                question: "[8.6] What is a key difference between a series circuit and a parallel circuit when a gap appears in one branch?",
+                hint: "Compare how many paths electric current has in a series circuit versus a parallel circuit.",
+                options: [
+                    "In a series circuit there is no current flow; in a parallel circuit current still flows in the other branch.",
+                    "In a series circuit current still flows; in a parallel circuit all current stops.",
+                    "In both circuits, all bulbs always stay lit.",
+                    "In both circuits, current is always larger in the branch with higher resistance."
+                ],
+                optionReasons: [
+                    "Correct! Series has only one loop so a gap stops everything; parallel has separate branches so the other branch keeps working.",
+                    "This reverses the actual behaviour of series and parallel circuits.",
+                    "A gap in a series circuit breaks the only path, so bulbs go out.",
+                    "In a parallel circuit, a larger current flows in the branch with LOWER resistance."
+                ],
+                correct: 0,
+                explanation: "Unit Summary 8.6: In a series circuit, if a gap appears there is no current flow. In a parallel circuit, if a gap appears in one branch, current still flows in the other branch."
+            },
+            {
+                sectionTitle: "8.6 Series & parallel",
+                canvasType: "parallel_current",
+                canvasCaption: "8.6 Current Splitting in Parallel",
+                isMisconception: true,
+                question: "[8.6] A parallel circuit has a total main current of 1.2 A leaving the dry cell. If the two branches are identical, what is the current in each branch?",
+                hint: "Think of a river splitting evenly into two identical streams: I_main = I1 + I2.",
+                options: [
+                    "1.2 A in each branch, because current never changes.",
+                    "0.6 A in each branch, because the main current splits equally between the two identical branches.",
+                    "2.4 A in each branch, because parallel circuits double the current.",
+                    "0.3 A in each branch, because bulbs absorb half the current."
+                ],
+                optionReasons: [
+                    "If each branch had 1.2 A, the total main current would be 2.4 A, not 1.2 A.",
+                    "Correct! The 1.2 A main current splits equally into 0.6 A + 0.6 A across the two identical branches.",
+                    "Parallel branches cannot create extra current out of nowhere.",
+                    "Bulbs do not absorb or destroy current; the sum of the branch currents equals the main current."
+                ],
+                correct: 1,
+                explanation: "In a parallel circuit, the main current equals the sum of the currents in the branches (I_main = I1 + I2). Because the branches are identical, the 1.2 A splits equally into 0.6 A and 0.6 A, then recombines back to 1.2 A (Unit 8.6)."
+            },
+            {
+                sectionTitle: "8.6 Series & parallel",
+                canvasType: "parallel_bulb",
+                canvasCaption: "8.6 Independent Control",
+                isMisconception: false,
+                question: "[8.6] Why are household lighting circuits connected in parallel instead of in series?",
+                hint: "Think about turning off the bedroom light while someone is still reading in the living room.",
+                options: [
+                    "So each lamp can be switched on and off independently without affecting the others.",
+                    "So all lamps share a tiny voltage and stay dim.",
+                    "So if one lamp breaks, the whole house goes dark.",
+                    "Because parallel circuits use less copper wire."
+                ],
+                optionReasons: [
+                    "Correct! Parallel wiring lets every lamp work independently at the full 220 V mains voltage.",
+                    "We want lamps to receive full mains voltage and stay bright, not dim.",
+                    "Having the whole house go dark when one bulb breaks is a disadvantage of series circuits.",
+                    "Parallel circuits actually require more connecting wire than a single series loop."
+                ],
+                correct: 0,
+                explanation: "Parallel circuits allow every appliance or lamp to receive the full mains voltage and be controlled independently with its own switch (Unit 8.6 & 8.7)."
+            },
+
+            // --- 8.7 Household electricity (2 questions) ---
+            {
+                sectionTitle: "8.7 Household electricity",
+                canvasType: "earth_wire",
+                canvasCaption: "8.7 HK Mains Voltage & Earth Wire",
+                isMisconception: false,
+                question: "[8.7] What is the mains voltage in Hong Kong, and what colour is the insulation of the EARTH wire?",
+                hint: "Remember: HK mains is over 200 V, and the earth wire has two stripes (like grass and sun).",
+                options: [
+                    "110 V; brown",
+                    "220 V; green and yellow",
+                    "220 V; blue",
+                    "12 V; green and yellow"
+                ],
+                optionReasons: [
+                    "110 V is used in some other countries (like the US), and brown is the Live wire colour.",
+                    "Correct! The mains voltage in Hong Kong is 220 V, and the earth wire is green and yellow.",
+                    "Hong Kong mains is 220 V, but blue is the colour of the Neutral wire, not the Earth wire.",
+                    "12 V is a low-voltage supply, much lower than Hong Kong's 220 V mains voltage."
+                ],
+                correct: 1,
+                explanation: "Unit Summary 8.7: The mains voltage in Hong Kong is 220 V. Inside a three-pin plug, the earth wire is insulated in green and yellow (while live is brown and neutral is blue)."
+            },
+            {
+                sectionTitle: "8.7 Household electricity",
+                canvasType: "earth_wire",
+                canvasCaption: "8.7 3-Pin Plug Wiring",
+                isMisconception: false,
+                question: "[8.7] Which colour is the insulation of the LIVE wire inside a Hong Kong 3-pin plug?",
+                hint: "Remember: Blue = Neutral, Green & Yellow = Earth, so Live is the remaining colour.",
+                options: ["Brown", "Blue", "Green and yellow", "Black"],
+                optionReasons: [
+                    "Correct! In a Hong Kong 3-pin plug, the Live wire is always insulated in brown.",
+                    "Blue is the colour of the Neutral wire, not the Live wire.",
+                    "Green and yellow stripes are used for the Earth (safety) wire.",
+                    "Black is not used as the Live wire colour in standard HK 3-pin plugs."
+                ],
+                correct: 0,
+                explanation: "In a standard Hong Kong 3-pin plug, the Live wire is brown, the Neutral wire is blue, and the Earth wire is green and yellow (Unit 8.7)."
+            },
+
+            // --- 8.8 Electrical safety (4 questions) ---
+            {
+                sectionTitle: "8.8 Electrical safety",
+                canvasType: "earth_wire",
+                canvasCaption: "8.8 Earth Wire & Safety",
+                isMisconception: false,
+                question: "[8.8] What is the main safety function of the EARTH wire in a Hong Kong 3-pin plug?",
+                hint: "It connects the metal casing of an appliance safely to the ground.",
+                options: [
+                    "To protect us from getting an electric shock if a fault makes the metal casing live.",
+                    "To supply 220 V electricity to the appliance.",
+                    "To increase the resistance of the appliance.",
+                    "To make the appliance heat up faster."
+                ],
+                optionReasons: [
+                    "Correct! The earth wire directs leakage current safely to the ground, protecting us from electric shock.",
+                    "The live wire supplies the 220 V electricity, not the earth wire.",
+                    "The earth wire provides a very low-resistance path to the ground during a fault.",
+                    "The earth wire is a safety feature and does not affect how fast an appliance heats up."
+                ],
+                correct: 0,
+                explanation: "Unit Summary 8.8: The earth wire is used to protect us from getting an electric shock."
+            },
+            {
+                sectionTitle: "8.8 Electrical safety",
+                canvasType: "fuse_wire",
+                canvasCaption: "8.8 Fuse vs Circuit Breaker",
+                isMisconception: false,
+                question: "[8.8] What happens when the electric current in a circuit rises above the rating of a fuse or a circuit breaker?",
+                hint: "One melts and needs to be replaced; the other switches off by itself.",
+                options: [
+                    "A fuse blows (melts) to break the circuit; a circuit breaker turns off by itself to break the circuit.",
+                    "Both increase the voltage to keep the appliance running.",
+                    "A fuse turns off and can be reset; a circuit breaker melts permanently.",
+                    "Neither does anything unless the earth wire is unplugged."
+                ],
+                optionReasons: [
+                    "Correct! A fuse blows (melts) and a circuit breaker switches off automatically when current exceeds its rating.",
+                    "Both are safety devices designed to cut off the circuit, never to increase voltage.",
+                    "This swaps the two: a fuse melts and must be replaced, while a circuit breaker can be switched back on.",
+                    "Both respond directly to excessive current above their rating."
+                ],
+                correct: 0,
+                explanation: "Unit Summary 8.8: A fuse will blow and break a circuit if the current is above its fuse rating. A circuit breaker will turn off by itself and break a circuit if the current is above its rating."
+            },
+            {
+                sectionTitle: "8.8 Electrical safety",
+                canvasType: "short_circuit",
+                canvasCaption: "8.8 HAZARD: Short Circuit!",
+                isMisconception: false,
+                question: "[8.8] Why is a short circuit (where the live and neutral wires touch directly with almost zero resistance) extremely dangerous?",
+                hint: "With almost zero resistance, how big will the electric current become?",
+                options: [
+                    "It causes the current to drop to zero permanently.",
+                    "It causes a very large current to flow, rapidly overheating the wires (heating effect) and risking a fire.",
+                    "It makes all appliances run backwards.",
+                    "It only affects plastic insulators."
+                ],
+                optionReasons: [
+                    "Near-zero resistance makes current huge, not zero.",
+                    "Correct! The huge current causes rapid overheating due to the heating effect of current, which can start a fire.",
+                    "Short circuits do not reverse appliances; they bypass them with a dangerous surge of current.",
+                    "A short circuit heats up the copper wires dangerously and can melt insulation and ignite nearby materials."
+                ],
+                correct: 1,
+                explanation: "In a short circuit, electric current bypasses the appliance through a path of very low resistance. The resulting huge current causes excessive heating in the wires, which can melt the insulation and start a fire (Unit 8.8)."
+            },
+            {
+                sectionTitle: "8.8 Electrical safety",
+                canvasType: "overloading",
+                canvasCaption: "8.8 HAZARD: Overloaded Socket",
+                isMisconception: false,
+                question: "[8.8] Plugging too many electrical appliances into a single mains socket using a universal adaptor causes:",
+                hint: "Each extra appliance plugged into a socket draws its own current in parallel.",
+                options: [
+                    "A safe reduction in total current.",
+                    "Overloading, because appliances are connected in parallel and their total current exceeds the safe limit of the socket.",
+                    "The mains voltage to increase dangerously above 220 V.",
+                    "Open circuits in every room of the home."
+                ],
+                optionReasons: [
+                    "Adding more parallel appliances increases total current, it does not reduce it.",
+                    "Correct! The sum of currents from all plugged-in appliances exceeds the socket's safe rating, overheating the wires.",
+                    "The mains voltage supplied by the power company stays at 220 V.",
+                    "Overloading doesn't open every room immediately unless the main circuit breaker trips."
+                ],
+                correct: 1,
+                explanation: "Household sockets are connected in parallel. Connecting too many appliances to one socket draws a dangerously large total current (overloading), overheating the wiring and potentially causing a fire or tripping the circuit breaker (Unit 8.8)."
+            }
+        ];
+
+        // Game State
+        let currentIndex = 0;
+        let selectedOptionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let answered = false;
+        let gameState = "start";
+        let animTime = 0;
+        let canvas, ctx;
+
+        // DOM Elements
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const endScreen = document.getElementById("end-screen");
+        const hudScore = document.getElementById("hud-score");
+        const sectionBadge = document.getElementById("section-badge");
+        const sectionTitle = document.getElementById("section-title");
+        const questionCounter = document.getElementById("question-counter");
+        const progressBar = document.getElementById("progress-bar");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const btnSubmit = document.getElementById("btn-submit");
+        const btnNext = document.getElementById("btn-next");
+        const feedbackPanel = document.getElementById("feedback-panel");
+        const feedbackIcon = document.getElementById("feedback-icon");
+        const feedbackTitle = document.getElementById("feedback-title");
+        const feedbackExplanation = document.getElementById("feedback-explanation");
+        const wrongChoiceBox = document.getElementById("wrong-choice-box");
+        const wrongChoiceText = document.getElementById("wrong-choice-text");
+        const hintBox = document.getElementById("hint-box");
+        const hintText = document.getElementById("hint-text");
+        const btnHint = document.getElementById("btn-hint");
+        const misconceptionTag = document.getElementById("misconception-tag");
+        const visualPanelTitle = document.getElementById("visual-panel-title");
+        const canvasCaption = document.getElementById("canvas-caption");
+
+        function startGame() {
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            gameState = "quiz";
+            hudScore.textContent = "0";
+
+            startScreen.classList.add("hidden");
+            endScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            quizScreen.classList.add("flex");
+
+            resizeCanvas();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = QUESTIONS[currentIndex];
+            answered = false;
+            selectedOptionIndex = 0;
+
+            if (q.sectionTitle.startsWith("8.1") || q.sectionTitle.startsWith("8.2") || q.sectionTitle.startsWith("8.3")) {
+                sectionBadge.textContent = "8.1–8.3 (7 questions)";
+                sectionBadge.className = "px-2.5 py-0.5 rounded-md text-xs font-mono-tech font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30";
+            } else if (q.sectionTitle.startsWith("8.4") || q.sectionTitle.startsWith("8.5") || q.sectionTitle.startsWith("8.6")) {
+                sectionBadge.textContent = "8.4–8.6 (7 questions)";
+                sectionBadge.className = "px-2.5 py-0.5 rounded-md text-xs font-mono-tech font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30";
+            } else {
+                sectionBadge.textContent = "8.7–8.8 (6 questions)";
+                sectionBadge.className = "px-2.5 py-0.5 rounded-md text-xs font-mono-tech font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30";
+            }
+
+            sectionTitle.textContent = q.sectionTitle;
+            questionCounter.textContent = `Q ${currentIndex + 1} / ${QUESTIONS.length}`;
+            progressBar.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+            canvasCaption.textContent = q.canvasCaption;
+            questionText.textContent = q.question;
+
+            if (q.canvasType === "earth_wire") {
+                visualPanelTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> 3-Pin Plug Diagram`;
+            } else if (["symbol_ammeter_voltmeter", "rheostat", "drawing_wires"].includes(q.canvasType)) {
+                visualPanelTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span> Component &amp; Symbol Guide`;
+            } else if (q.canvasType === "fuse_wire") {
+                visualPanelTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Safety Device Diagram`;
+            } else if (q.canvasType === "short_circuit" || q.canvasType === "overloading") {
+                visualPanelTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> Safety Hazard Alert`;
+            } else if (["voltage_energy", "resistance_current", "sliding_rheostat"].includes(q.canvasType)) {
+                visualPanelTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span> Key Concept Visual`;
+            } else {
+                visualPanelTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Circuit Visualizer`;
+            }
+
+            feedbackPanel.classList.add("hidden");
+            wrongChoiceBox.classList.add("hidden");
+            misconceptionTag.classList.add("hidden");
+            hintBox.classList.add("hidden");
+            hintText.textContent = q.hint || "Think carefully about the Unit 8 concept shown in the diagram.";
+            btnHint.disabled = false;
+            btnHint.classList.remove("opacity-50", "cursor-not-allowed");
+            btnSubmit.classList.remove("hidden");
+            btnNext.classList.add("hidden");
+
+            renderOptions();
+        }
+
+        function renderOptions() {
+            const q = QUESTIONS[currentIndex];
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `option-btn text-left w-full p-3.5 sm:p-4 rounded-xl border-2 bg-slate-800/80 border-slate-700 text-slate-100 flex items-start gap-3 focus:outline-none ${idx === selectedOptionIndex && !answered ? "selected bg-sky-900/30 border-sky-400" : ""}`;
+                
+                const badge = document.createElement("span");
+                badge.className = "w-7 h-7 rounded-lg bg-slate-900 border border-slate-600 text-sky-400 font-mono-tech font-bold text-xs flex items-center justify-center shrink-0 mt-0.5";
+                badge.textContent = letters[idx];
+
+                const text = document.createElement("span");
+                text.className = "text-sm sm:text-base font-medium leading-snug";
+                text.textContent = opt;
+
+                btn.appendChild(badge);
+                btn.appendChild(text);
+
+                btn.addEventListener("click", () => {
+                    if (answered) return;
+                    selectedOptionIndex = idx;
+                    renderOptions();
+                });
+
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function submitAnswer() {
+            if (answered) return;
+            answered = true;
+            const q = QUESTIONS[currentIndex];
+            const isCorrect = selectedOptionIndex === q.correct;
+            const optionButtons = optionsContainer.querySelectorAll(".option-btn");
+
+            optionButtons.forEach((btn, idx) => {
+                btn.classList.remove("selected");
+                if (idx === q.correct) btn.classList.add("correct");
+                else if (idx === selectedOptionIndex && !isCorrect) btn.classList.add("wrong");
+            });
+
+            if (isCorrect) {
+                score += 100;
+                correctCount++;
+                hudScore.textContent = score;
+                feedbackPanel.className = "rounded-2xl p-5 border shadow-xl bg-emerald-950/60 border-emerald-500/60 text-emerald-100";
+                feedbackIcon.className = "w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-lg bg-emerald-500 text-slate-950";
+                feedbackIcon.textContent = "✓";
+                feedbackTitle.textContent = "Scientifically Correct! (+100 pts)";
+            } else {
+                feedbackPanel.className = "rounded-2xl p-5 border shadow-xl bg-rose-950/60 border-rose-500/60 text-rose-100";
+                feedbackIcon.className = "w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-lg bg-rose-500 text-white";
+                feedbackIcon.textContent = "✕";
+                feedbackTitle.textContent = "Not Quite Right — Review the Science!";
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+            if (!isCorrect && q.optionReasons && q.optionReasons[selectedOptionIndex]) {
+                wrongChoiceText.textContent = q.optionReasons[selectedOptionIndex];
+                wrongChoiceBox.classList.remove("hidden");
+            } else {
+                wrongChoiceBox.classList.add("hidden");
+            }
+            if (q.isMisconception) misconceptionTag.classList.remove("hidden");
+
+            feedbackPanel.classList.remove("hidden");
+            btnHint.disabled = true;
+            btnHint.classList.add("opacity-50", "cursor-not-allowed");
+            btnSubmit.classList.add("hidden");
+            btnNext.classList.remove("hidden");
+            btnNext.textContent = currentIndex === QUESTIONS.length - 1 ? "Finish Lab Quiz →" : "Next Question →";
+        }
+
+        function nextQuestion() {
+            if (currentIndex === QUESTIONS.length - 1) showEndScreen();
+            else {
+                currentIndex++;
+                loadQuestion();
+            }
+        }
+
+        function showEndScreen() {
+            gameState = "end";
+            quizScreen.classList.add("hidden");
+            quizScreen.classList.remove("flex");
+            endScreen.classList.remove("hidden");
+            endScreen.classList.add("flex");
+
+            const accuracy = Math.round((correctCount / QUESTIONS.length) * 100);
+            document.getElementById("end-score").textContent = score;
+            document.getElementById("end-correct").textContent = `${correctCount} / ${QUESTIONS.length}`;
+            document.getElementById("end-accuracy").textContent = `${accuracy}%`;
+        }
+
+        document.getElementById("btn-start").addEventListener("click", startGame);
+        document.getElementById("btn-restart").addEventListener("click", startGame);
+        btnHint.addEventListener("click", () => { if (!answered) hintBox.classList.toggle("hidden"); });
+        btnSubmit.addEventListener("click", submitAnswer);
+        btnNext.addEventListener("click", nextQuestion);
+
+        window.addEventListener("keydown", (e) => {
+            if (["ArrowUp", "ArrowDown", " "].includes(e.key)) e.preventDefault();
+            if ((gameState === "start" || gameState === "end") && e.key === " ") {
+                startGame();
+                return;
+            }
+            if (gameState === "quiz") {
+                if (!answered) {
+                    if (e.key === "ArrowDown") {
+                        selectedOptionIndex = (selectedOptionIndex + 1) % 4;
+                        renderOptions();
+                    } else if (e.key === "ArrowUp") {
+                        selectedOptionIndex = (selectedOptionIndex + 3) % 4;
+                        renderOptions();
+                    } else if (e.key.toLowerCase() === "h") {
+                        hintBox.classList.toggle("hidden");
+                    } else if (e.key === " ") {
+                        submitAnswer();
+                    }
+                } else if (e.key === " ") {
+                    nextQuestion();
+                }
+            }
+        });
+
+        // --- CANVAS VISUALIZER ---
+        function resizeCanvas() {
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+        }
+
+        function drawBattery(x, y) {
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(x - 10, y - 22);
+            ctx.lineTo(x - 10, y + 22);
+            ctx.stroke();
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(x + 8, y - 11);
+            ctx.lineTo(x + 8, y + 11);
+            ctx.stroke();
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "bold 12px 'JetBrains Mono', monospace";
+            ctx.fillText("+", x - 24, y - 14);
+            ctx.fillText("-", x + 14, y - 14);
+        }
+
+        function drawBulb(x, y, glow = true, broken = false) {
+            if (glow && !broken) {
+                const grad = ctx.createRadialGradient(x, y, 4, x, y, 36);
+                grad.addColorStop(0, "rgba(250, 204, 21, 0.7)");
+                grad.addColorStop(1, "rgba(250, 204, 21, 0)");
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(x, y, 36, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.fillStyle = "#0f172a";
+            ctx.strokeStyle = broken ? "#ef4444" : (glow ? "#facc15" : "#94a3b8");
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x, y, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x - 12, y - 12);
+            ctx.lineTo(x + 12, y + 12);
+            ctx.moveTo(x + 12, y - 12);
+            ctx.lineTo(x - 12, y + 12);
+            ctx.stroke();
+        }
+
+        function drawMeter(x, y, label, color = "#38bdf8") {
+            ctx.fillStyle = "#0f172a";
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(x, y, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = color;
+            ctx.font = "bold 13px 'JetBrains Mono', monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(label, x, y + 1);
+            ctx.textAlign = "start";
+            ctx.textBaseline = "alphabetic";
+        }
+
+        function drawElectronsAlongRect(x, y, w, h, count, speed, color = "#38bdf8") {
+            const perimeter = 2 * (w + h);
+            ctx.fillStyle = color;
+            for (let i = 0; i < count; i++) {
+                const dist = ((animTime * speed) + (i * perimeter) / count) % perimeter;
+                let ex, ey;
+                if (dist < w) { ex = x + dist; ey = y; }
+                else if (dist < w + h) { ex = x + w; ey = y + (dist - w); }
+                else if (dist < 2 * w + h) { ex = x + w - (dist - w - h); ey = y + h; }
+                else { ex = x; ey = y + h - (dist - 2 * w - h); }
+                ctx.beginPath();
+                ctx.arc(ex, ey, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function drawCircuit() {
+            if (!ctx || !canvas) return;
+            const w = canvas.width / window.devicePixelRatio;
+            const h = canvas.height / window.devicePixelRatio;
+            ctx.clearRect(0, 0, w, h);
+
+            if (gameState !== "quiz") return;
+            const q = QUESTIONS[currentIndex];
+            const type = q.canvasType;
+
+            const padX = Math.max(40, w * 0.16);
+            const padY = Math.max(40, h * 0.18);
+            const rw = w - padX * 2;
+            const rh = h - padY * 2;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 3;
+
+            if (type === "series_misconception") {
+                ctx.strokeRect(padX, padY, rw, rh);
+                drawElectronsAlongRect(padX, padY, rw, rh, 12, 48, "#38bdf8");
+                drawBattery(cx, padY);
+                drawBulb(cx, padY + rh, true);
+                drawMeter(padX, cy, "A1", "#10b981");
+                drawMeter(padX + rw, cy, "A2", "#10b981");
+                ctx.fillStyle = "#e2e8f0";
+                ctx.font = "12px 'JetBrains Mono', monospace";
+                ctx.fillText("0.4 A", padX + 22, cy + 4);
+                ctx.fillText("? A", padX + rw - 44, cy + 4);
+            } else if (type === "parallel_bulb" || type === "parallel_current") {
+                ctx.strokeRect(padX, padY, rw, rh);
+                ctx.beginPath();
+                ctx.moveTo(padX, cy);
+                ctx.lineTo(padX + rw, cy);
+                ctx.stroke();
+                drawElectronsAlongRect(padX, padY, rw, rh, 12, 55, "#38bdf8");
+                drawBattery(cx, padY);
+                drawBulb(cx, cy, true, type === "parallel_bulb");
+                drawBulb(cx, padY + rh, true, false);
+                ctx.fillStyle = "#facc15";
+                ctx.font = "11px 'JetBrains Mono', monospace";
+                ctx.fillText(type === "parallel_bulb" ? "B1 (Broken)" : "Branch 1", cx - 32, cy - 26);
+                ctx.fillText(type === "parallel_bulb" ? "B2 (Lit!)" : "Branch 2", cx - 30, padY + rh - 26);
+            } else if (type === "symbol_ammeter_voltmeter") {
+                ctx.strokeRect(padX, padY, rw, rh);
+                drawElectronsAlongRect(padX, padY, rw, rh, 10, 40, "#38bdf8");
+                drawBattery(cx, padY);
+                drawBulb(cx, padY + rh, true);
+                drawMeter(padX, cy, "A", "#10b981");
+                ctx.strokeStyle = "#f59e0b";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(cx - 45, padY + rh);
+                ctx.lineTo(cx - 45, padY + rh - 45);
+                ctx.lineTo(cx + 45, padY + rh - 45);
+                ctx.lineTo(cx + 45, padY + rh);
+                ctx.stroke();
+                drawMeter(cx, padY + rh - 45, "V", "#f59e0b");
+            } else if (type === "short_circuit" || type === "overloading") {
+                const dangerPulse = Math.sin(animTime * 10) > 0;
+                ctx.strokeStyle = dangerPulse ? "#ef4444" : "#f97316";
+                ctx.lineWidth = 4;
+                ctx.strokeRect(padX, padY, rw, rh);
+                drawElectronsAlongRect(padX, padY, rw, rh, 18, 130, "#ef4444");
+                drawBattery(cx, padY);
+                ctx.fillStyle = "#ef4444";
+                ctx.font = "bold 14px 'JetBrains Mono', monospace";
+                ctx.textAlign = "center";
+                ctx.fillText(type === "short_circuit" ? "⚠ SHORT CIRCUIT HAZARD" : "⚠ OVERLOAD HAZARD", cx, cy);
+                ctx.textAlign = "start";
+            } else if (type === "fuse_wire") {
+                ctx.strokeRect(padX, padY, rw, rh);
+                drawElectronsAlongRect(padX, padY, rw, rh, 10, 42, "#38bdf8");
+                drawBattery(cx, padY);
+                drawBulb(cx, padY + rh, true);
+                ctx.fillStyle = "#0f172a";
+                ctx.strokeStyle = "#f59e0b";
+                ctx.fillRect(padX - 10, cy - 22, 20, 44);
+                ctx.strokeRect(padX - 10, cy - 22, 20, 44);
+                ctx.beginPath();
+                ctx.moveTo(padX, cy - 22);
+                ctx.lineTo(padX, cy + 22);
+                ctx.stroke();
+                ctx.fillStyle = "#fbbf24";
+                ctx.font = "bold 12px 'JetBrains Mono', monospace";
+                ctx.fillText("FUSE", padX + 18, cy + 4);
+            } else if (type === "earth_wire") {
+                ctx.fillStyle = "#1e293b";
+                ctx.strokeStyle = "#94a3b8";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(cx - 75, cy - 82, 150, 164, 22);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = "#22c55e";
+                ctx.strokeStyle = "#facc15";
+                ctx.lineWidth = 3;
+                ctx.fillRect(cx - 12, cy - 62, 24, 34);
+                ctx.strokeRect(cx - 12, cy - 62, 24, 34);
+                ctx.fillStyle = "#3b82f6";
+                ctx.strokeStyle = "#93c5fd";
+                ctx.lineWidth = 2;
+                ctx.fillRect(cx - 52, cy + 12, 30, 22);
+                ctx.strokeRect(cx - 52, cy + 12, 30, 22);
+                ctx.fillStyle = "#b45309";
+                ctx.strokeStyle = "#fcd34d";
+                ctx.lineWidth = 2;
+                ctx.fillRect(cx + 22, cy + 12, 30, 22);
+                ctx.strokeRect(cx + 22, cy + 12, 30, 22);
+                ctx.fillStyle = "#475569";
+                ctx.fillRect(cx - 14, cy + 82, 28, 22);
+                ctx.font = "bold 11px 'JetBrains Mono', monospace";
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#4ade80";
+                ctx.fillText("EARTH (G/Y)", cx, cy - 70);
+                ctx.fillStyle = "#60a5fa";
+                ctx.fillText("N", cx - 37, cy + 48);
+                ctx.fillStyle = "#fbbf24";
+                ctx.fillText("L", cx + 37, cy + 48);
+                ctx.fillStyle = "#e2e8f0";
+                ctx.fillText("HK 3-Pin Plug (220 V)", cx, cy + 72);
+                ctx.textAlign = "start";
+            } else if (type === "rheostat") {
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(cx - 95, cy - 35);
+                ctx.lineTo(cx - 45, cy - 35);
+                ctx.stroke();
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(cx - 45, cy - 52, 90, 34);
+                ctx.strokeRect(cx - 45, cy - 52, 90, 34);
+                ctx.beginPath();
+                ctx.moveTo(cx + 45, cy - 35);
+                ctx.lineTo(cx + 95, cy - 35);
+                ctx.stroke();
+                ctx.fillStyle = "#e2e8f0";
+                ctx.font = "bold 12px 'JetBrains Mono', monospace";
+                ctx.textAlign = "center";
+                ctx.fillText("Fixed Resistor", cx, cy - 62);
+                ctx.strokeStyle = "#38bdf8";
+                ctx.beginPath();
+                ctx.moveTo(cx - 95, cy + 42);
+                ctx.lineTo(cx - 45, cy + 42);
+                ctx.stroke();
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(cx - 45, cy + 25, 90, 34);
+                ctx.strokeRect(cx - 45, cy + 25, 90, 34);
+                ctx.beginPath();
+                ctx.moveTo(cx + 45, cy + 42);
+                ctx.lineTo(cx + 95, cy + 42);
+                ctx.stroke();
+                ctx.strokeStyle = "#f43f5e";
+                ctx.beginPath();
+                ctx.moveTo(cx - 32, cy + 68);
+                ctx.lineTo(cx + 32, cy + 16);
+                ctx.lineTo(cx + 22, cy + 17);
+                ctx.moveTo(cx + 32, cy + 16);
+                ctx.lineTo(cx + 29, cy + 26);
+                ctx.stroke();
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillText("Rheostat (Variable)", cx, cy + 84);
+                ctx.textAlign = "start";
+            } else if (type === "switch_open_closed") {
+                ctx.textAlign = "center";
+                ctx.font = "bold 12px 'JetBrains Mono', monospace";
+                ctx.strokeStyle = "#10b981";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(cx - 80, cy - 35);
+                ctx.lineTo(cx - 25, cy - 35);
+                ctx.moveTo(cx + 25, cy - 35);
+                ctx.lineTo(cx + 80, cy - 35);
+                ctx.moveTo(cx - 25, cy - 35);
+                ctx.lineTo(cx + 25, cy - 35);
+                ctx.stroke();
+                ctx.fillStyle = "#10b981";
+                ctx.beginPath(); ctx.arc(cx - 25, cy - 35, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(cx + 25, cy - 35, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillText("CLOSED SWITCH (Current Flows)", cx, cy - 55);
+                ctx.strokeStyle = "#ef4444";
+                ctx.beginPath();
+                ctx.moveTo(cx - 80, cy + 45);
+                ctx.lineTo(cx - 25, cy + 45);
+                ctx.moveTo(cx + 25, cy + 45);
+                ctx.lineTo(cx + 80, cy + 45);
+                ctx.moveTo(cx - 25, cy + 45);
+                ctx.lineTo(cx + 20, cy + 20);
+                ctx.stroke();
+                ctx.fillStyle = "#ef4444";
+                ctx.beginPath(); ctx.arc(cx - 25, cy + 45, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(cx + 25, cy + 45, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillText("OPEN SWITCH (Gap = No Current)", cx, cy + 75);
+                ctx.textAlign = "start";
+            } else if (type === "drawing_wires") {
+                ctx.textAlign = "center";
+                ctx.font = "bold 12px 'JetBrains Mono', monospace";
+                ctx.strokeStyle = "#10b981";
+                ctx.lineWidth = 3;
+                ctx.strokeRect(cx - 95, cy - 45, 80, 60);
+                ctx.fillStyle = "#10b981";
+                ctx.fillText("✓ Neat 90°", cx - 55, cy + 38);
+                ctx.strokeStyle = "#ef4444";
+                ctx.beginPath();
+                ctx.moveTo(cx + 15, cy - 45);
+                ctx.quadraticCurveTo(cx + 55, cy - 65, cx + 95, cy - 45);
+                ctx.quadraticCurveTo(cx + 110, cy - 15, cx + 95, cy + 15);
+                ctx.quadraticCurveTo(cx + 55, cy + 35, cx + 15, cy + 15);
+                ctx.quadraticCurveTo(cx + 0, cy - 15, cx + 15, cy - 45);
+                ctx.stroke();
+                ctx.fillStyle = "#ef4444";
+                ctx.fillText("✕ Curved", cx + 55, cy + 38);
+                ctx.textAlign = "start";
+            } else if (type === "electron_flow") {
+                ctx.strokeRect(padX, padY, rw, rh);
+                drawBattery(cx, padY);
+                drawBulb(cx, padY + rh, true);
+                drawElectronsAlongRect(padX, padY, rw, rh, 10, 45, "#facc15");
+                ctx.textAlign = "center";
+                ctx.font = "bold 11px 'JetBrains Mono', monospace";
+                ctx.fillStyle = "#facc15";
+                ctx.fillText("e⁻ (Negative → Positive)", cx, cy - 10);
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillText("Conventional: (+ → −)", cx, cy + 14);
+                ctx.textAlign = "start";
+            } else if (type === "voltage_energy") {
+                drawBattery(cx, cy - 25);
+                ctx.textAlign = "center";
+                ctx.font = "bold 13px 'JetBrains Mono', monospace";
+                ctx.fillStyle = "#a5b4fc";
+                ctx.fillText("⚡ Energy Supplied to Electrons", cx, cy + 25);
+                ctx.font = "12px 'JetBrains Mono', monospace";
+                ctx.fillStyle = "#e2e8f0";
+                ctx.fillText("Unit: Volts (V)  |  Tool: Voltmeter", cx, cy + 50);
+                ctx.textAlign = "start";
+            } else if (type === "resistance_current") {
+                ctx.textAlign = "center";
+                ctx.font = "bold 13px 'JetBrains Mono', monospace";
+                ctx.fillStyle = "#fbbf24";
+                ctx.fillText("Resistance (Ω) ↑", cx, cy - 35);
+                ctx.fillStyle = "#94a3b8";
+                ctx.fillText("⬇", cx, cy);
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillText("Electric Current (A) ↓", cx, cy + 35);
+                ctx.font = "11px 'JetBrains Mono', monospace";
+                ctx.fillStyle = "#cbd5e1";
+                ctx.fillText("More opposition = less current flow", cx, cy + 68);
+                ctx.textAlign = "start";
+            } else if (type === "series_vs_parallel") {
+                ctx.textAlign = "center";
+                ctx.font = "bold 11px 'JetBrains Mono', monospace";
+                ctx.strokeStyle = "#ef4444";
+                ctx.strokeRect(cx - 105, cy - 45, 90, 70);
+                ctx.fillStyle = "#ef4444";
+                ctx.fillText("SERIES (1 loop)", cx - 60, cy - 55);
+                ctx.fillText("Gap = ALL OFF", cx - 60, cy + 48);
+                ctx.strokeStyle = "#10b981";
+                ctx.strokeRect(cx + 15, cy - 45, 90, 70);
+                ctx.beginPath();
+                ctx.moveTo(cx + 15, cy - 10);
+                ctx.lineTo(cx + 105, cy - 10);
+                ctx.stroke();
+                ctx.fillStyle = "#10b981";
+                ctx.fillText("PARALLEL (2+)", cx + 60, cy - 55);
+                ctx.fillText("Other stays ON", cx + 60, cy + 48);
+                ctx.textAlign = "start";
+            } else if (type === "conductor_gap") {
+                ctx.strokeStyle = "#64748b";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(padX, padY);
+                ctx.lineTo(padX + rw, padY);
+                ctx.lineTo(padX + rw, padY + rh);
+                ctx.lineTo(padX, padY + rh);
+                ctx.moveTo(padX, padY);
+                ctx.lineTo(padX, cy - 28);
+                ctx.moveTo(padX, cy + 28);
+                ctx.lineTo(padX, padY + rh);
+                ctx.stroke();
+                drawBattery(cx, padY);
+                drawBulb(cx, padY + rh, false);
+                ctx.fillStyle = "#fbbf24";
+                ctx.beginPath(); ctx.arc(padX, cy - 28, 6, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(padX, cy + 28, 6, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#fbbf24";
+                ctx.font = "bold 12px 'JetBrains Mono', monospace";
+                ctx.fillText("TEST GAP (?)", padX + 16, cy - 4);
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "11px 'JetBrains Mono', monospace";
+                ctx.fillText("Place material here", padX + 16, cy + 14);
+            } else if (type === "sliding_rheostat") {
+                const startX = cx - 90;
+                const endX = cx + 90;
+                const coilY = cy + 8;
+                ctx.strokeStyle = "#94a3b8";
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.moveTo(startX, cy - 35);
+                ctx.lineTo(endX, cy - 35);
+                ctx.stroke();
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(startX, coilY);
+                const teeth = 12;
+                const step = (endX - startX) / teeth;
+                for (let i = 0; i < teeth; i++) {
+                    ctx.lineTo(startX + step * (i + 0.5), coilY - 12);
+                    ctx.lineTo(startX + step * (i + 1), coilY + 12);
+                }
+                ctx.stroke();
+                const slideX = startX + 35 + ((Math.sin(animTime * 1.5) + 1) / 2) * (endX - startX - 55);
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(slideX, cy - 35);
+                ctx.lineTo(slideX, coilY - 16);
+                ctx.stroke();
+                ctx.fillStyle = "#38bdf8";
+                ctx.beginPath();
+                ctx.moveTo(slideX - 7, coilY - 22);
+                ctx.lineTo(slideX + 7, coilY - 22);
+                ctx.lineTo(slideX, coilY - 10);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = "#f43f5e";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(startX, coilY + 26);
+                ctx.lineTo(slideX, coilY + 26);
+                ctx.stroke();
+                ctx.textAlign = "center";
+                ctx.font = "bold 12px 'JetBrains Mono', monospace";
+                ctx.fillStyle = "#e2e8f0";
+                ctx.fillText("Sliding Contact →", cx, cy - 52);
+                ctx.fillStyle = "#f43f5e";
+                ctx.fillText("Wire length in circuit ↑", cx, cy + 52);
+                ctx.fillStyle = "#38bdf8";
+                ctx.font = "11px 'JetBrains Mono', monospace";
+                ctx.fillText("Longer wire = Higher R = Lower I", cx, cy + 72);
+                ctx.textAlign = "start";
+            }
+        }
+
+        function animateLoop() {
+            animTime += 0.016;
+            drawCircuit();
+            requestAnimationFrame(animateLoop);
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        window.onload = function () {
+            canvas = document.getElementById("circuit-canvas");
+            ctx = canvas.getContext("2d");
+            resizeCanvas();
+            animateLoop();
+        };
+    </script>
+</body>
+</html>
+```
